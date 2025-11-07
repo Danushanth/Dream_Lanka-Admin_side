@@ -1,0 +1,41 @@
+<div class="vendor-detail-container">
+  <button mat-button (click)="goBack()">
+    <mat-icon>arrow_back</mat-icon>
+    Back
+  </button>
+
+  <div *ngIf="isLoading" class="loading-container">
+    <mat-spinner></mat-spinner>
+  </div>
+
+  <mat-card *ngIf="!isLoading && vendor">
+    <mat-card-header>
+      <mat-card-title>{{vendor.firstName}} {{vendor.lastName}}</mat-card-title>
+      <mat-card-subtitle>Vendor Details</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="detail-grid">
+        <div class="detail-item">
+          <strong>Email:</strong> {{vendor.email}}
+        </div>
+        <div class="detail-item">
+          <strong>Phone:</strong> {{vendor.phoneNumber}}
+        </div>
+        <div class="detail-item">
+          <strong>Verified:</strong>
+          <mat-chip [color]="vendor.isVerified ? 'accent' : 'warn'">
+            {{vendor.isVerified ? 'Yes' : 'No'}}
+          </mat-chip>
+        </div>
+        <div class="detail-item">
+          <strong>Language:</strong> {{vendor.preferredLanguage}}
+        </div>
+      </div>
+      <div class="actions">
+        <button mat-raised-button color="primary" (click)="approveVendor()" *ngIf="!vendor.isVerified">
+          Approve Vendor
+        </button>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

@@ -1,0 +1,81 @@
+<div class="dashboard-container">
+  <h1>Dashboard</h1>
+  
+  <div *ngIf="isLoading" class="loading-container">
+    <mat-spinner></mat-spinner>
+  </div>
+
+  <div *ngIf="!isLoading" class="stats-grid">
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <div class="stat-content">
+          <mat-icon class="stat-icon" color="primary">store</mat-icon>
+          <div class="stat-details">
+            <h3>{{stats.totalVendors}}</h3>
+            <p>Total Vendors</p>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <div class="stat-content">
+          <mat-icon class="stat-icon" color="accent">people</mat-icon>
+          <div class="stat-details">
+            <h3>{{stats.totalCustomers}}</h3>
+            <p>Total Customers</p>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <div class="stat-content">
+          <mat-icon class="stat-icon" color="warn">delivery_dining</mat-icon>
+          <div class="stat-details">
+            <h3>{{stats.totalDeliveryPartners}}</h3>
+            <p>Delivery Partners</p>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <div class="stat-content">
+          <mat-icon class="stat-icon" color="primary">shopping_cart</mat-icon>
+          <div class="stat-details">
+            <h3>{{stats.totalOrders}}</h3>
+            <p>Total Orders</p>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <div class="stat-content">
+          <mat-icon class="stat-icon" color="warn">schedule</mat-icon>
+          <div class="stat-details">
+            <h3>{{stats.pendingOrders}}</h3>
+            <p>Pending Orders</p>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <div class="stat-content">
+          <mat-icon class="stat-icon" color="accent">attach_money</mat-icon>
+          <div class="stat-details">
+            <h3>Rs. {{stats.totalRevenue | number:'1.2-2'}}</h3>
+            <p>Total Revenue</p>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

@@ -1,0 +1,40 @@
+.product-list-container {
+  .header {
+    margin-bottom: 20px;
+
+    h1 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    .search-bar {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+
+      mat-form-field {
+        width: 400px;
+      }
+    }
+  }
+
+  .loading-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 400px;
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+
+    .product-card {
+      img {
+        height: 200px;
+        object-fit: cover;
+      }
+    }
+  }
+}
