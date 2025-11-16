@@ -30,6 +30,26 @@
 
     .actions {
       margin-top: 20px;
+
+      /* Add Vendor button styling */
+      button.add-vendor {
+        background: rgba(82, 123, 255, 0.15);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(82,123,255,0.5);
+        color: #536dfe;
+        font-weight: 600;
+        padding: 10px 20px;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+      }
+
+      button.add-vendor:hover {
+        transform: translateY(-3px) scale(1.05);
+        box-shadow: 0 15px 35px rgba(0,0,0,0.35), 0 0 20px rgba(82,123,255,0.5);
+        border: 1px solid rgba(82,123,255,0.7);
+      }
     }
   }
 }

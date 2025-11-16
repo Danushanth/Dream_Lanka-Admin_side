@@ -11,7 +11,7 @@ export class AuthService {
   login(email: string, password: string): Observable<boolean> {
     // TODO: Replace with actual API call
     // For now, simulate login
-    if (email === 'admin@dreamlanka.com' && password === 'admin123') {
+    if (email === 'dreamlanka@gmail.com' && password === 'admin123') {
       localStorage.setItem('auth_token', 'dummy_token');
       localStorage.setItem('user_email', email);
       return of(true);

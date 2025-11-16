@@ -1,65 +1,159 @@
+/* ---------- SIDEBAR ---------- */
 .sidenav-container {
   height: 100vh;
 }
 
 .sidenav {
   width: 250px;
-  background-color: #f5f5f5;
+  background-color: #1b2a46; /* royal dark blue */
+  color: #fff;
+  backdrop-filter: blur(8px);
 }
 
 .sidenav-header {
   padding: 20px;
   background-color: #3f51b5;
   color: white;
-  
-  h2 {
-    margin: 0 0 5px 0;
-    font-size: 20px;
-  }
-  
-  p {
-    margin: 0;
-    font-size: 12px;
-    opacity: 0.9;
-  }
+  border-radius: 8px;
+  margin: 10px;
 }
 
-mat-nav-list {
-  padding-top: 0;
-  
-  a {
-    color: #333;
-    
-    mat-icon {
-      margin-right: 10px;
-    }
-    
-    &.active {
-      background-color: #e3f2fd;
-      color: #3f51b5;
-    }
-  }
+.sidenav-header h2 {
+  margin: 0;
+  font-size: 20px;
 }
 
+.sidenav-header p {
+  margin: 0;
+  font-size: 12px;
+  opacity: 0.9;
+}
+
+mat-nav-list a {
+  color: #fff;
+  padding: 10px 15px;
+  border-radius: 8px;
+  margin: 5px 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: 0.3s ease;
+}
+
+mat-nav-list a mat-icon {
+  margin-right: 10px;
+}
+
+mat-nav-list a.active {
+  background: linear-gradient(90deg, #3d5afe, #536dfe);
+  color: #fff;
+  box-shadow: 0 4px 20px rgba(82,123,255,0.5);
+}
+
+/* ---------- TOOLBAR ---------- */
 mat-toolbar {
   position: sticky;
   top: 0;
   z-index: 1000;
-  
-  .menu-toggle {
-    margin-right: 10px;
-  }
-  
-  .toolbar-title {
-    flex: 1;
-  }
-  
-  .spacer {
-    flex: 1 1 auto;
-  }
+  background: #1b2a46;
+  backdrop-filter: blur(12px);
+  display: flex;
+  justify-content: space-between; /* push content to edges */
+  align-items: center;
+  padding: 0 15px;
 }
 
+.menu-toggle {
+  margin-right: 10px;
+}
+
+/* Logout Button */
+.logout-button {
+  background-color: #e53935; /* red */
+  color: #fff;
+  border-radius: 6px;
+  padding: 5px 12px;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.logout-button:hover {
+  background-color: #d32f2f;
+  transform: scale(1.05);
+}
+
+/* ---------- DASHBOARD / MAIN CONTENT ---------- */
 .main-content {
-  padding: 20px;
+  padding: 30px;
   min-height: calc(100vh - 64px);
+  background: url('https://img.freepik.com/premium-photo/maritime-feast-fish-meat-photo_960396-135710.jpg') center/cover no-repeat fixed;
+  color: #fff;
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+  margin-top: 20px;
+}
+
+/* ---------- STAT CARDS ---------- */
+.stat-card {
+  background: rgba(250, 247, 247, 0.15);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  padding: 20px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid rgba(255,255,255,0.2);
+  cursor: pointer;
+}
+
+.stat-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.45), 0 0 20px rgba(82,123,255,0.5);
+}
+
+.stat-content {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.stat-content .stat-icon {
+  font-size: 48px;
+  color: #536dfe;
+  filter: drop-shadow(1px 1px 4px rgba(0,0,0,0.5));
+}
+
+.stat-details h3 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.stat-details p {
+  margin: 5px 0 0 0;
+  font-size: 14px;
+  color: #dce0f0;
+}
+
+/* ---------- CUSTOMER REPORT SPECIFIC ---------- */
+.customer-report .stat-icon {
+  color: #ff6d00; /* neon orange */
+  filter: drop-shadow(1px 1px 6px rgba(0,0,0,0.6));
+}
+
+.customer-report h3 {
+  color: #fff;
+  text-shadow: 1px 1px 4px rgba(255,140,0,0.7);
+}
+
+.customer-report p {
+  color: #ffd180;
+}
+
+.customer-report:hover {
+  box-shadow: 0 20px 40px rgba(0,0,0,0.45), 0 0 25px rgba(255,109,0,0.5);
 }

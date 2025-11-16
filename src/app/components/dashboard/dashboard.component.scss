@@ -1,30 +1,58 @@
 .dashboard-container {
+  min-height: 100vh;
+  padding: 35px;
+  background-image: url('https://img.freepik.com/premium-photo/maritime-feast-fish-meat-photo_960396-135710.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  backdrop-filter: blur(6px);
+  display: flex;
+  flex-direction: column;
+
   h1 {
     margin-bottom: 30px;
-    color: #333;
+    color: #fff;
+    text-shadow: 1px 1px 6px rgba(0,0,0,0.7);
+    font-size: 36px;
   }
 }
 
-.loading-container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 400px;
-}
-
+/* Stats grid (responsive + 3D) */
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 20px;
+  gap: 25px;
   margin-top: 20px;
 }
 
+/* Stat card styling with glass + neon glow */
 .stat-card {
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 20px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid rgba(255,255,255,0.2);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+  cursor: pointer;
+
+  &:hover {
+    transform: perspective(800px) rotateX(6deg) rotateY(6deg) scale(1.05);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.45), 0 0 20px rgba(82, 123, 255, 0.5);
+    border: 1px solid rgba(82,123,255,0.6);
+  }
+
   mat-card-content {
     padding: 20px !important;
+    background: rgba(255,255,255,0.2);
+    border-radius: 16px;
+    backdrop-filter: blur(4px);
+    color: #fff;
   }
 }
 
+/* Stat content layout */
 .stat-content {
   display: flex;
   align-items: center;
@@ -34,20 +62,41 @@
     font-size: 48px;
     width: 48px;
     height: 48px;
+    color: #536dfe; /* neon blue */
+    filter: drop-shadow(1px 1px 4px rgba(0,0,0,0.5));
   }
 
   .stat-details {
     h3 {
       margin: 0;
       font-size: 32px;
-      font-weight: 500;
-      color: #333;
+      font-weight: 700;
+      color: #fff;
+      text-shadow: 1px 1px 4px rgba(0,0,0,0.6);
     }
 
     p {
       margin: 5px 0 0 0;
-      color: #666;
+      color: #dce0f0;
       font-size: 14px;
+      font-weight: 500;
     }
   }
+}
+
+/* Optional: subtle animated gradient overlay on dashboard */
+.dashboard-container::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: linear-gradient(120deg, #536dfe55, #7c4dff33, #448aff22);
+  pointer-events: none;
+  animation: gradientMove 15s linear infinite;
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
